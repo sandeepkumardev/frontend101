@@ -1,0 +1,41 @@
+.st_container {
+  .st_form {
+    width: min(100%, 600px);
+
+    .st_form_submit {
+      padding: 8px 30px;
+      border-radius: 10px;
+      border: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+
+      &:hover {
+        background-color: rgb(35, 35, 35);
+        color: white;
+      }
+    }
+
+    .st_input_error {
+      font-size: 10px;
+      color: red;
+    }
+
+    .input_box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 5px;
+
+      input {
+        padding: 5px;
+        border: 1px solid gray;
+        border-radius: 5px;
+        outline: none;
+
+        &:focus {
+          border: 1px solid rgb(45, 45, 45);
+        }
+      }
+    }
+  }
+}

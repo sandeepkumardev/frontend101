@@ -27,6 +27,9 @@ const Sidebar = () => {
           <div className="nav_link">
             <Link to="/docs">Docs</Link>
           </div>
+          <div className="nav_link">
+            <Link to="/students">Students</Link>
+          </div>
         </div>
       </div>
 

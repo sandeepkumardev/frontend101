@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Sidebar from "./components/Sidebar";
 import Tasks from "./pages/Tasks";
 import Docs from "./pages/Docs";
+import Students from "./pages/Students";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/tasks" Component={Tasks} />
             <Route path="/docs" Component={Docs} />
+            <Route path="/students" Component={Students} />
           </Routes>
         </div>
       </div>
