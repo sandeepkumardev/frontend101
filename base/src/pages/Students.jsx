@@ -1,68 +1,74 @@
-import { useState } from "react";
 import "../styles/students.scss";
 
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useState } from "react";
+
+const GENDERS = ["male", "female"];
+
+const studentSchema = z.object({
+  name: z.string().min(1, "Please fill the name").min(3, "Name should be 3 char long!").max(50, "Max length is 50!").trim(),
+  email: z.string().email("Invalid email address").toLowerCase(),
+  gender: z.enum(GENDERS, {
+    errorMap: () => ({ message: "Please select a valid gender" }),
+  }),
+});
+
 const Students = () => {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    gender: "",
+  const [studetns, setStudents] = useState([]);
+  const { register, handleSubmit, formState } = useForm({
+    resolver: zodResolver(studentSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      gender: "",
+    },
   });
-  const [errors, setErrors] = useState({});
 
-  const handleChange = (e) => {
-    const name = e.target.name;
+  const errors = formState.errors;
 
-    setForm({ ...form, [name]: e.target.value });
-    setErrors({ ...errors, [name]: "" });
+  const onSubmit = (data) => {
+    setStudents([...studetns, data]);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (!form.name) {
-      setErrors((prev) => ({ ...prev, name: "Name is required!" }));
-    }
-
-    if (!form.email) {
-      setErrors((prev) => ({ ...prev, email: "Email is required!" }));
-    }
-
-    if (!form.gender) {
-      setErrors((prev) => ({ ...prev, gender: "Gender is required!" }));
-    }
-
-    if (form.name && form.email && form.gender) {
-      console.log(form);
-    }
-  };
+  console.log(studetns);
 
   return (
     <div className="st_container">
       <div className="st_form">
         <h1>Add New Student</h1>
 
-        <form onSubmit={handleSubmit}>
-          <InputBox label="Name" form={form} handleChange={handleChange} errors={errors} placeholder="Enter your name" />
-          <InputBox label="Email" form={form} handleChange={handleChange} errors={errors} placeholder="Enter your email" />
-          <InputBox label="Gender" form={form} handleChange={handleChange} errors={errors} placeholder="Enter your gender" />
-
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <InputBox label="Name" register={register} errors={errors} />
+          <InputBox label="Email" register={register} errors={errors} />
+          <InputBox label="Gender" register={register} errors={errors} />
           <input className="st_form_submit" type="submit" value="Add" />
         </form>
       </div>
+
+      {studetns.map((s, i) => (
+        <div key={i}>
+          <p>{s.name}</p>
+          <p>{s.email}</p>
+          <p>{s.gender}</p>
+        </div>
+      ))}
     </div>
   );
 };
 
-const InputBox = ({ label, form, handleChange, errors, placeholder }) => {
-  const name = label.toLowerCase().replaceAll(" ", "_");
-
+const InputBox = ({ label, register, errors }) => {
+  const name = label.toLowerCase();
   return (
-    <div className="input_box">
-      <span>{label}:</span>
-      <input type="text" name={name} value={form[name]} onChange={handleChange} placeholder={placeholder} />
-      {errors[name] && <p className="st_input_error">{errors[name]}</p>}
+    <div>
+      <label>{label}</label>
+      <input {...register(name)} />
+      {errors[name] && <p className="st_input_error">{errors[name].message}</p>}
     </div>
   );
 };
 
 export default Students;
+
+// pnpm add react-hook-form zod @hookform/resolvers
