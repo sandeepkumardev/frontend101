@@ -13,6 +13,7 @@ const studentSchema = z.object({
   gender: z.enum(GENDERS, {
     errorMap: () => ({ message: "Please select a valid gender" }),
   }),
+  age: z.number("Please enter your age!").min(18, "Age should be greater than 18!").max(60, "Age should be less than 60."),
 });
 
 const Students = () => {
@@ -23,6 +24,7 @@ const Students = () => {
       name: "",
       email: "",
       gender: "",
+      age: "",
     },
   });
 
@@ -31,8 +33,6 @@ const Students = () => {
   const onSubmit = (data) => {
     setStudents([...studetns, data]);
   };
-
-  console.log(studetns);
 
   return (
     <div className="st_container">
@@ -43,6 +43,7 @@ const Students = () => {
           <InputBox label="Name" register={register} errors={errors} />
           <InputBox label="Email" register={register} errors={errors} />
           <InputBox label="Gender" register={register} errors={errors} />
+          <InputBox label="Age" register={register} errors={errors} type="number" />
           <input className="st_form_submit" type="submit" value="Add" />
         </form>
       </div>
@@ -52,18 +53,19 @@ const Students = () => {
           <p>{s.name}</p>
           <p>{s.email}</p>
           <p>{s.gender}</p>
+          <p>{s.age}</p>
         </div>
       ))}
     </div>
   );
 };
 
-const InputBox = ({ label, register, errors }) => {
+const InputBox = ({ label, register, errors, type = "text" }) => {
   const name = label.toLowerCase();
   return (
     <div>
       <label>{label}</label>
-      <input {...register(name)} />
+      <input {...register(name, { valueAsNumber: type === "number" })} type={type} />
       {errors[name] && <p className="st_input_error">{errors[name].message}</p>}
     </div>
   );
@@ -72,3 +74,7 @@ const InputBox = ({ label, register, errors }) => {
 export default Students;
 
 // pnpm add react-hook-form zod @hookform/resolvers
+
+// "" -> NaN
+// "12" -> 12
+// "hello" -> NaN

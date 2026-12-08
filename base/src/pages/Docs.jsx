@@ -28,6 +28,10 @@ const Docs = () => {
     setContent("");
   };
 
+  const handleDelete = (id) => {
+    setNotes(notes.filter((n) => n.id !== id));
+  };
+
   useEffect(() => {
     if (!activeNote) return undefined;
 
@@ -86,7 +90,7 @@ const Docs = () => {
         ) : (
           <div className="docs__grid">
             {notes.map((note) => (
-              <button
+              <div
                 className="docs__card"
                 key={note.id}
                 type="button"
@@ -96,7 +100,16 @@ const Docs = () => {
                 <span className="docs__card-title">{note.title}</span>
                 <span className="docs__card-content">{note.content}</span>
                 <span className="docs__card-date">{note.createdAt}</span>
-              </button>
+
+                <X
+                  className="delete"
+                  // onClick={(e) => handleDelete(e, note.id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDelete(note.id);
+                  }}
+                />
+              </div>
             ))}
           </div>
         )}

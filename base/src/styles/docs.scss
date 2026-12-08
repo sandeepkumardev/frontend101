@@ -144,6 +144,7 @@
   }
 
   &__card {
+    position: relative;
     display: flex;
     min-height: 155px;
     flex-direction: column;
@@ -169,6 +170,12 @@
     &:focus-visible {
       outline: 2px solid #555;
       outline-offset: 3px;
+    }
+
+    .delete {
+      position: absolute;
+      top: 2px;
+      right: 2px;
     }
   }
 
@@ -197,7 +204,7 @@
     font-size: 11px;
   }
 
-  &__modal-backdrop {
+  & &__modal-backdrop {
     position: fixed;
     z-index: 1000;
     inset: 0;
