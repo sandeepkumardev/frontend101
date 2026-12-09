@@ -18,18 +18,18 @@ const Sidebar = () => {
         </div>
 
         <div className="nav_links">
-          <div className="nav_link">
-            <Link to="/">Home</Link>
-          </div>
-          <div className="nav_link">
-            <Link to="/tasks">Tasks</Link>
-          </div>
-          <div className="nav_link">
-            <Link to="/docs">Docs</Link>
-          </div>
-          <div className="nav_link">
-            <Link to="/students">Students</Link>
-          </div>
+          <Link to="/">
+            <div className="nav_link">Home</div>
+          </Link>
+          <Link to="/tasks">
+            <div className="nav_link">Tasks</div>
+          </Link>
+          <Link to="/docs">
+            <div className="nav_link">Docs</div>
+          </Link>
+          <Link to="/students">
+            <div className="nav_link">Students</div>
+          </Link>
         </div>
       </div>
 

@@ -3,7 +3,7 @@ import "../styles/students.scss";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState } from "react";
+import { useAppStore } from "../context/app.context";
 
 const GENDERS = ["male", "female"];
 
@@ -17,7 +17,8 @@ const studentSchema = z.object({
 });
 
 const Students = () => {
-  const [studetns, setStudents] = useState([]);
+  const { students, setStudents } = useAppStore();
+
   const { register, handleSubmit, formState } = useForm({
     resolver: zodResolver(studentSchema),
     defaultValues: {
@@ -31,7 +32,7 @@ const Students = () => {
   const errors = formState.errors;
 
   const onSubmit = (data) => {
-    setStudents([...studetns, data]);
+    setStudents([...students, data]);
   };
 
   return (
@@ -48,7 +49,7 @@ const Students = () => {
         </form>
       </div>
 
-      {studetns.map((s, i) => (
+      {students?.map((s, i) => (
         <div key={i}>
           <p>{s.name}</p>
           <p>{s.email}</p>

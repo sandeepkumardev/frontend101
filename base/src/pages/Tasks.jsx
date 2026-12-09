@@ -2,11 +2,12 @@ import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { v4 as uuidv4 } from "uuid";
 import "../styles/tasks.scss";
+import { useAppStore } from "../context/app.context";
 
 const Tasks = () => {
-  const [input, setInput] = useState("");
-  const [tasks, setTasks] = useState([]);
+  const { tasks, setTasks } = useAppStore();
 
+  const [input, setInput] = useState("");
   const completedTasks = tasks.filter((t) => t.isCompleted);
   const pendingTasks = tasks.filter((t) => !t.isCompleted);
 

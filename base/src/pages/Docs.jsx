@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import "../styles/docs.scss";
+import { useAppStore } from "../context/app.context";
 
 const Docs = () => {
+  const { notes, setNotes } = useAppStore();
+
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
-  const [notes, setNotes] = useState([]);
+
   const [activeNote, setActiveNote] = useState(null);
 
   const handleAddNote = (e) => {

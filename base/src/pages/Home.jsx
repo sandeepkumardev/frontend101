@@ -1,21 +1,10 @@
-import { useState } from "react";
+import { useAppStore } from "../context/app.context";
 import "../styles/home.css";
 
 const Home = () => {
-  const [count, setCount] = useState(0);
+  const { notes, tasks, students } = useAppStore();
 
-  const handleClick = () => {
-    setCount((prev) => prev + 1);
-    setCount((prev) => prev + 1);
-    setCount((prev) => prev + 1);
-  };
-
-  return (
-    <div className="home">
-      <button onClick={handleClick}>+</button>
-      {count}
-    </div>
-  );
+  return <div className="home">3 tasks 23 docs 43 students</div>;
 };
 
 export default Home;
