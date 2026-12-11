@@ -4,7 +4,13 @@ import "../styles/home.css";
 const Home = () => {
   const { notes, tasks, students } = useAppStore();
 
-  return <div className="home">3 tasks 23 docs 43 students</div>;
+  console.log(notes, tasks, students);
+
+  return (
+    <div className="home">
+      {tasks.length} tasks | {notes.length} docs | {students.length} students
+    </div>
+  );
 };
 
 export default Home;

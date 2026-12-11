@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { v4 as uuidv4 } from "uuid";
 import "../styles/tasks.scss";
@@ -28,6 +28,10 @@ const Tasks = () => {
   const handleDelete = (id) => {
     setTasks((currentTasks) => currentTasks.filter((task) => task.id !== id));
   };
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
 
   return (
     <section className="tasks">

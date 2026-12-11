@@ -28,3 +28,10 @@ a {
 .container {
   flex: 1;
 }
+
+.loading {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

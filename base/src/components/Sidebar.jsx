@@ -1,35 +1,35 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { PanelRightClose, X } from "lucide-react";
 
 import "../styles/sidebar.scss";
 import { useState } from "react";
 
 const Sidebar = () => {
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+
+  const handleOpenLink = (route) => {
+    navigate(route);
+    setOpen(false);
+  };
 
   return (
     <>
-      <div className={`sidebar ${open ? "open_sidebar" : ""}`}>
-        <X className="close_sidebar" onClick={() => setOpen(false)} />
+      <div className={`panel ${open ? "show_panel" : ""}`} onClick={() => setOpen(false)}>
+        <div className={`sidebar ${open ? "open_sidebar" : ""}`} onClick={(e) => e.stopPropagation()}>
+          <X className="close_sidebar" onClick={() => setOpen(false)} />
 
-        <div className="header">
-          <h1>TaskFlow</h1>
-          <input type="text" placeholder="Search task" />
-        </div>
+          <div className="header">
+            <h1>TaskFlow</h1>
+            <input type="text" placeholder="Search task" />
+          </div>
 
-        <div className="nav_links">
-          <Link to="/">
-            <div className="nav_link">Home</div>
-          </Link>
-          <Link to="/tasks">
-            <div className="nav_link">Tasks</div>
-          </Link>
-          <Link to="/docs">
-            <div className="nav_link">Docs</div>
-          </Link>
-          <Link to="/students">
-            <div className="nav_link">Students</div>
-          </Link>
+          <div className="nav_links">
+            <NavLink label="Home" href="/" onClose={handleOpenLink} />
+            <NavLink label="Tasks" href="/tasks" onClose={handleOpenLink} />
+            <NavLink label="Docs" href="/docs" onClose={handleOpenLink} />
+            <NavLink label="Students" href="/students" onClose={handleOpenLink} />
+          </div>
         </div>
       </div>
 
@@ -37,6 +37,14 @@ const Sidebar = () => {
         <PanelRightClose />
       </div>
     </>
+  );
+};
+
+const NavLink = ({ label, href, onClose }) => {
+  return (
+    <div className="nav_link" onClick={() => onClose(href)}>
+      {label}
+    </div>
   );
 };
 
